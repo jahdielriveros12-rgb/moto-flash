@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#e11d2a" />
+  <title>MOTO FLASH — Moto +Dron = Flash</title>
+  <link rel="icon" type="image/jpeg" href="logomotoflash.jpg" />
+  <link rel="apple-touch-icon" href="logomotoflash.jpg" />
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    :root {
+      --bg: #0f1115;
+      --card: #181b22;
+      --card-2: #20242e;
+      --text: #f3f5f8;
+      --muted: #9aa3b2;
+      --accent: #e11d2a;
+      --accent-2: #facc15;
+      --ok: #16a34a;
+      --border: #2c313d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      min-height: 100vh;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(15, 17, 21, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .brand-img {
+      width: 44px;
+      height: 44px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 2px solid var(--accent-2);
+    }
+
+    .brand strong {
+      display: block;
+      font-size: 1rem;
+      letter-spacing: 0.4px;
+    }
+
+    .brand small {
+      display: block;
+      color: var(--accent-2);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 11px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 16px 14px 44px;
+    }
+
+    .hero-select {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 720px) {
+      .hero-select { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .role-card {
+      background: linear-gradient(160deg, var(--card), var(--card-2));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .role-card h2 {
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+      color: var(--accent-2);
+    }
+
+    .role-card p {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+      color: var(--accent-2);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+    }
+
+    .promo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    @media (min-width: 700px) {
+      .promo-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .promo-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .promo-card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .promo-card div {
+      padding: 8px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .support-banner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+
+    .support-banner img {
+      width: 56px;
+      height: 56px;
+      border-radius: 10px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    input, select {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 0.92rem;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+    }
+
+    .btn-secondary {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-ok {
+      background: var(--ok);
+      color: #fff;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.8rem;
+    }
+
+    .row-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .quote-box {
+      background: var(--bg);
+      border: 1px dashed var(--accent-2);
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+
+    .qr-box {
+      background: #fff;
+      color: #111;
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .qr-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 14px);
+      gap: 2px;
+      justify-content: center;
+      margin: 10px auto;
+    }
+
+    .qr-cell { width: 14px; height: 14px; background: #fff; }
+    .qr-cell.on { background: #111; }
+
+    .order-item {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .order-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .badge {
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .b-pend { background: rgba(217, 119, 6, 0.22); color: #fbbf24; }
+    .b-way { background: rgba(37, 99, 235, 0.28); color: #93c5fd; }
+    .b-done { background: rgba(22, 163, 74, 0.28); color: #86efac; }
+
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.82rem; }
+    .muted { color: var(--muted); font-size: 0.84rem; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand" onclick="setView('home')">
+      <img src="logomotoflash.jpg" alt="Logo Moto Flash" class="brand-img" />
+      <div>
+        <strong>MOTO FLASH</strong>
+        <small>Moto +Dron = Flash</small>
+      </div>
+    </div>
+    <nav class="tabs">
+      <button id="tab-home" class="tab-btn active" onclick="setView('home')">Inicio</button>
+      <button id="tab-cliente" class="tab-btn" onclick="setView('cliente')">Cliente</button>
+      <button id="tab-delivery" class="tab-btn" onclick="setView('delivery')">Delivery</button>
+      <button id="tab-contador" class="tab-btn" onclick="setView('contador')">Contador</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- INICIO -->
+    <section id="view-home">
+      <div class="card">
+        <h3>MOTO FLASH — Moto +Dron = Flash</h3>
+        <p class="muted">Elige tu acceso. El acceso de <strong>Cliente</strong> es libre; <strong>Delivery</strong> y <strong>Contador</strong> requieren usuario y contraseña.</p>
+        <div class="support-banner">
+          <img src="logoatencionalcliente.jpg" alt="Atención al cliente Moto Flash" />
+          <div>
+            <strong>Atención directa por WhatsApp</strong>
+            <div class="muted">Número oficial: <span class="mono">+591 62057184</span></div>
+            <div class="row-actions" style="margin-top:6px;">
+              <a class="btn btn-ok btn-sm" href="https://wa.me/59162057184?text=Hola%20MOTO%20FLASH%2C%20necesito%20ayuda%20con%20un%20env%C3%ADo." target="_blank" rel="noopener">Chatear al +591 62057184</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-select">
+        <div class="role-card">
+          <div>
+            <h2>CLIENTE</h2>
+            <p>Acceso libre para cualquier cliente. Cotiza tu envío, elige Moto o Dron, paga con QR o efectivo y envía por WhatsApp.</p>
+          </div>
+          <button class="btn" onclick="setView('cliente')">Entrar como Cliente</button>
+        </div>
+
+        <div class="role-card">
+          <div>
+            <h2>DELIVERY</h2>
+            <p>Panel exclusivo de reparto con inicio de sesión. Marca pedido <strong>En camino</strong>, haz <strong>Confirmación de entrega de pedido</strong> con PIN y deja listo el <strong>Pedido completado</strong>.</p>
+          </div>
+          <button class="btn btn-secondary" onclick="requestAuth('delivery')">Entrar como Delivery</button>
+        </div>
+
+        <div class="role-card">
+          <div>
+            <h2>CONTADOR</h2>
+            <p>Panel con inicio de sesión para revisar pedidos completados, montos recaudados y realizar el cierre contable.</p>
+          </div>
+          <button class="btn btn-secondary" onclick="requestAuth('contador')">Entrar como Contador</button>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:14px;">
+        <h3>Material gráfico MOTO FLASH</h3>
+        <div class="promo-grid">
+          <div class="promo-card">
+            <img src="publicidad.jpg" alt="Publicidad Moto Flash" />
+            <div>Identidad y tarjetas</div>
+          </div>
+          <div class="promo-card">
+            <img src="publicidad1.jpg" alt="Publicidad 1 Moto Flash" />
+            <div>Pedidos rápidos</div>
+          </div>
+          <div class="promo-card">
+            <img src="publicidad2.jpg" alt="Publicidad 2 Moto Flash" />
+            <div>Cobertura y rapidez</div>
+          </div>
+          <div class="promo-card">
+            <img src="publicidad3.jpg" alt="Publicidad 3 Moto Flash" />
+            <div>Comercios y entregas</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOGIN PARA DELIVERY Y CONTADOR -->
+    <section id="view-login" class="hidden">
+      <div class="card" style="max-width:440px; margin:20px auto;">
+        <h3 id="login-title">Acceso restringido</h3>
+        <p class="muted" style="margin-bottom:12px;">Ingresa tu usuario y contraseña para continuar.</p>
+        <div style="margin-bottom:10px;">
+          <label for="auth-user">Usuario</label>
+          <input id="auth-user" type="text" placeholder="Usuario" autocomplete="username" />
+        </div>
+        <div style="margin-bottom:12px;">
+          <label for="auth-pass">Contraseña</label>
+          <input id="auth-pass" type="password" placeholder="Contraseña" autocomplete="current-password" />
+        </div>
+        <div class="row-actions">
+          <button class="btn" onclick="submitAuth()">Ingresar</button>
+          <button class="btn btn-secondary" onclick="setView('home')">Volver</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA CLIENTE -->
+    <section id="view-cliente" class="hidden">
+      <div class="card">
+        <h3>Cotizar y solicitar envío</h3>
+        <div class="grid-2">
+          <div>
+            <label for="cli-nombre">Nombre o comercio</label>
+            <input id="cli-nombre" type="text" placeholder="Ej. Cliente / Comercio" value="Cliente La Paz" />
+          </div>
+          <div>
+            <label for="cli-detalle">Paquete / detalle</label>
+            <input id="cli-detalle" type="text" placeholder="Ej. Medicamento o documento" value="Envío urgente" />
+          </div>
+          <div>
+            <label for="cli-origen">Zona de origen</label>
+            <select id="cli-origen" onchange="updateQuote()">
+              <option value="Centro">Centro</option>
+              <option value="Sopocachi">Sopocachi</option>
+              <option value="Miraflores">Miraflores</option>
+              <option value="Zona Sur">Zona Sur</option>
+              <option value="Ladera">Ladera</option>
+            </select>
+          </div>
+          <div>
+            <label for="cli-destino">Zona de destino</label>
+            <select id="cli-destino" onchange="updateQuote()">
+              <option value="Sopocachi">Sopocachi</option>
+              <option value="Centro">Centro</option>
+              <option value="Miraflores">Miraflores</option>
+              <option value="Zona Sur">Zona Sur</option>
+              <option value="Ladera">Ladera</option>
+            </select>
+          </div>
+          <div>
+            <label for="cli-modalidad">Modalidad</label>
+            <select id="cli-modalidad" onchange="updateQuote()">
+              <option value="Moto">Moto</option>
+              <option value="Dron">Dron</option>
+            </select>
+          </div>
+          <div>
+            <label for="cli-pago">Método de pago</label>
+            <select id="cli-pago" onchange="updateQuote()">
+              <option value="QR">Pago QR</option>
+              <option value="Efectivo">Efectivo</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="quote-box" class="quote-box"></div>
+
+        <div class="row-actions">
+          <button class="btn" onclick="createOrder()">Registrar pedido</button>
+          <a id="wa-link" class="btn btn-ok" target="_blank" rel="noopener">Enviar por WhatsApp (+591 62057184)</a>
+        </div>
+
+        <div id="qr-panel" class="qr-box hidden">
+          <strong>Cobro QR — MOTO FLASH</strong>
+          <div id="qr-summary" class="muted" style="color:#333; margin-top:4px;"></div>
+          <div id="qr-grid" class="qr-grid"></div>
+          <button class="btn btn-ok btn-sm" onclick="confirmQrPayment()">Confirmar pago QR</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Estado de pedidos</h3>
+        <div id="cliente-orders"></div>
+      </div>
+    </section>
+
+    <!-- VISTA DELIVERY -->
+    <section id="view-delivery" class="hidden">
+      <div class="card">
+        <div class="order-top" style="margin-bottom:0;">
+          <div>
+            <h3>Panel Delivery — Riveros</h3>
+            <p class="muted">Flujo: <strong>En camino</strong> → <strong>Confirmación de entrega de pedido</strong> → <strong>Pedido completado</strong>.</p>
+          </div>
+          <button class="btn btn-secondary btn-sm" onclick="logoutRole()">Cerrar sesión</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Pedidos asignados</h3>
+        <div id="delivery-orders"></div>
+      </div>
+    </section>
+
+    <!-- VISTA CONTADOR -->
+    <section id="view-contador" class="hidden">
+      <div class="card">
+        <div class="order-top" style="margin-bottom:0;">
+          <div>
+            <h3>Panel Contador</h3>
+            <p class="muted">Revisión contable de pedidos completados y cierre de cuentas.</p>
+          </div>
+          <button class="btn btn-secondary btn-sm" onclick="logoutRole()">Cerrar sesión</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Resumen contable</h3>
+        <div id="contador-box" class="quote-box"></div>
+        <div id="contador-orders" style="margin-top:12px;"></div>
+        <div class="row-actions">
+          <button class="btn btn-ok" onclick="cerrarContabilidad()">Registrar cierre contable</button>
+          <button class="btn btn-secondary btn-sm" onclick="resetOrders()">Reiniciar pedidos iniciales</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'moto_flash_app_v2';
+    const WA_PHONE = '59162057184';
+    const AUTH_USER = 'Riveros';
+    const AUTH_PASS = 'Riveros123';
+
+    const ZONES = {
+      'Centro': 0,
+      'Sopocachi': 1,
+      'Miraflores': 1,
+      'Zona Sur': 3,
+      'Ladera': 2
+    };
+
+    const INITIAL_ORDERS = [
+      {
+        id: 'MF-101',
+        cliente: 'Botica Central',
+        detalle: 'Medicamento urgente',
+        origen: 'Centro',
+        destino: 'Sopocachi',
+        modalidad: 'Dron',
+        pago: 'QR',
+        pagado: true,
+        monto: 22,
+        mins: 10,
+        estado: 'Pendiente',
+        pin: '4820'
+      },
+      {
+        id: 'MF-102',
+        cliente: 'Tienda Miraflores',
+        detalle: 'Paquete documentos',
+        origen: 'Miraflores',
+        destino: 'Zona Sur',
+        modalidad: 'Moto',
+        pago: 'Efectivo',
+        pagado: false,
+        monto: 20,
+        mins: 22,
+        estado: 'En camino',
+        pin: '4820'
+      }
+    ];
+
+    let state = loadState();
+    let unlocked = { delivery: false, contador: false };
+    let pendingTarget = null;
+    let pendingOrderForQr = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { orders: structuredClone(INITIAL_ORDERS), cierre: null };
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function resetOrders() {
+      state = { orders: structuredClone(INITIAL_ORDERS), cierre: null };
+      saveState();
+      renderAll();
+      alert('Pedidos iniciales cargados.');
+    }
+
+    function requestAuth(target) {
+      if (unlocked[target]) {
+        setView(target);
+        return;
+      }
+      pendingTarget = target;
+      document.getElementById('login-title').textContent =
+        target === 'delivery' ? 'Ingreso Delivery' : 'Ingreso Contador';
+      document.getElementById('auth-user').value = '';
+      document.getElementById('auth-pass').value = '';
+      showSection('login');
+    }
+
+    function submitAuth() {
+      const u = document.getElementById('auth-user').value.trim();
+      const p = document.getElementById('auth-pass').value;
+      if (u === AUTH_USER && p === AUTH_PASS && pendingTarget) {
+        unlocked[pendingTarget] = true;
+        const destino = pendingTarget;
+        pendingTarget = null;
+        setView(destino);
+      } else {
+        alert('Usuario o contraseña incorrectos.');
+      }
+    }
+
+    function logoutRole() {
+      unlocked.delivery = false;
+      unlocked.contador = false;
+      setView('home');
+    }
+
+    function showSection(id) {
+      ['home', 'login', 'cliente', 'delivery', 'contador'].forEach(sec => {
+        document.getElementById('view-' + sec).classList.toggle('hidden', sec !== id);
+      });
+      ['home', 'cliente', 'delivery', 'contador'].forEach(tab => {
+        const el = document.getElementById('tab-' + tab);
+        if (el) el.classList.toggle('active', tab === id);
+      });
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setView(view) {
+      if ((view === 'delivery' || view === 'contador') && !unlocked[view]) {
+        requestAuth(view);
+        return;
+      }
+      showSection(view);
+    }
+
+    function calcQuote() {
+      const o = document.getElementById('cli-origen').value;
+      const d = document.getElementById('cli-destino').value;
+      const mod = document.getElementById('cli-modalidad').value;
+
+      const diff = Math.abs((ZONES[o] ?? 1) - (ZONES[d] ?? 1));
+      const base = mod === 'Dron' ? 16 : 10;
+      const monto = base + diff * 4 + (o === d ? 0 : 2);
+      const mins = mod === 'Dron' ? Math.max(8, 10 + diff * 2) : Math.max(12, 14 + diff * 4);
+      return { o, d, mod, monto, mins };
+    }
+
+    function updateQuote() {
+      const q = calcQuote();
+      const cliente = document.getElementById('cli-nombre').value.trim() || 'Cliente';
+      const detalle = document.getElementById('cli-detalle').value.trim() || 'Envío';
+      const pago = document.getElementById('cli-pago').value;
+
+      document.getElementById('quote-box').innerHTML = `
+        <div><strong>Tarifa:</strong> <span class="mono">Bs ${q.monto}</span> • <strong>Tiempo estimado:</strong> <span class="mono">${q.mins} min</span></div>
+        <div class="muted">Modalidad: <strong>${q.mod}</strong> (${q.o} → ${q.d}) • Pago: <strong>${pago}</strong></div>
+      `;
+
+      const msg = encodeURIComponent(
+        `Hola MOTO FLASH (+591 62057184), soy ${cliente}. Solicito envío (${detalle}) de ${q.o} a ${q.d} en ${q.mod}. Tarifa: Bs ${q.monto} (${pago}).`
+      );
+      document.getElementById('wa-link').href = `https://wa.me/${WA_PHONE}?text=${msg}`;
+    }
+
+    function createOrder() {
+      const q = calcQuote();
+      const cliente = document.getElementById('cli-nombre').value.trim() || 'Cliente La Paz';
+      const detalle = document.getElementById('cli-detalle').value.trim() || 'Paquete';
+      const pago = document.getElementById('cli-pago').value;
+      const id = 'MF-' + Math.floor(200 + Math.random() * 799);
+
+      const newOrder = {
+        id,
+        cliente,
+        detalle,
+        origen: q.o,
+        destino: q.d,
+        modalidad: q.mod,
+        pago,
+        pagado: false,
+        monto: q.monto,
+        mins: q.mins,
+        estado: 'Pendiente',
+        pin: '4820'
+      };
+
+      state.orders.unshift(newOrder);
+      saveState();
+      renderAll();
+
+      if (pago === 'QR') {
+        pendingOrderForQr = id;
+        showQrPanel(newOrder);
+      } else {
+        document.getElementById('qr-panel').classList.add('hidden');
+        alert(`Pedido ${id} registrado (${q.mod} • Bs ${q.monto}).`);
+      }
+    }
+
+    function showQrPanel(order) {
+      const panel = document.getElementById('qr-panel');
+      const grid = document.getElementById('qr-grid');
+      document.getElementById('qr-summary').textContent =
+        `Pedido ${order.id} — Total: Bs ${order.monto}`;
+
+      const seed = order.id.split('').reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+      grid.innerHTML = '';
+      for (let i = 0; i < 49; i++) {
+        const cell = document.createElement('div');
+        const isCorner = (i < 3 || (i >= 7 && i < 10) || i >= 42);
+        const on = isCorner || ((i * 7 + seed) % 3 === 0);
+        cell.className = 'qr-cell' + (on ? ' on' : '');
+        grid.appendChild(cell);
+      }
+      panel.classList.remove('hidden');
+    }
+
+    function confirmQrPayment() {
+      if (!pendingOrderForQr) return;
+      const ord = state.orders.find(o => o.id === pendingOrderForQr);
+      if (ord) {
+        ord.pagado = true;
+        saveState();
+        renderAll();
+      }
+      document.getElementById('qr-panel').classList.add('hidden');
+      alert(`Pago QR confirmado para el pedido ${pendingOrderForQr}.`);
+      pendingOrderForQr = null;
+    }
+
+    function statusBadge(estado) {
+      if (estado === 'Pedido completado') return `<span class="badge b-done">Pedido completado</span>`;
+      if (estado === 'En camino') return `<span class="badge b-way">En camino</span>`;
+      return `<span class="badge b-pend">Pendiente</span>`;
+    }
+
+    function renderCliente() {
+      updateQuote();
+      const wrap = document.getElementById('cliente-orders');
+      if (!state.orders.length) {
+        wrap.innerHTML = `<p class="muted">No hay pedidos registrados.</p>`;
+        return;
+      }
+
+      wrap.innerHTML = state.orders.map(o => `
+        <div class="order-item">
+          <div class="order-top">
+            <div><strong class="mono">${o.id}</strong> — ${o.cliente}</div>
+            ${statusBadge(o.estado)}
+          </div>
+          <div class="muted">${o.detalle} • <strong>${o.origen} → ${o.destino}</strong> (${o.modalidad})</div>
+          <div class="muted">Monto: <strong class="mono">Bs ${o.monto}</strong> • Pago: <strong>${o.pago}</strong> (${o.pagado ? 'Pagado' : 'Pendiente'}) • PIN: <span class="mono">${o.pin}</span></div>
+        </div>
+      `).join('');
+    }
+
+    function changeUnit(id, unit) {
+      const ord = state.orders.find(o => o.id === id);
+      if (!ord) return;
+      ord.modalidad = unit;
+      saveState();
+      renderAll();
+    }
+
+    function markOnWay(id) {
+      const ord = state.orders.find(o => o.id === id);
+      if (!ord) return;
+      ord.estado = 'En camino';
+      saveState();
+      renderAll();
+    }
+
+    function confirmDeliveryPin(id) {
+      const ord = state.orders.find(o => o.id === id);
+      if (!ord) return;
+      const input = document.getElementById('pin-' + id);
+      const val = (input ? input.value : '').trim();
+      if (val !== ord.pin) {
+        alert(`PIN incorrecto. Usa el PIN ${ord.pin}.`);
+        return;
+      }
+      ord.estado = 'Pedido completado';
+      ord.pagado = true;
+      saveState();
+      renderAll();
+      alert(`Pedido ${id} marcado como Pedido completado.`);
+    }
+
+    function renderDelivery() {
+      const wrap = document.getElementById('delivery-orders');
+      if (!state.orders.length) {
+        wrap.innerHTML = `<p class="muted">No hay pedidos.</p>`;
+        return;
+      }
+
+      wrap.innerHTML = state.orders.map(o => `
+        <div class="order-item">
+          <div class="order-top">
+            <div><strong class="mono">${o.id}</strong> — ${o.origen} → ${o.destino}</div>
+            ${statusBadge(o.estado)}
+          </div>
+          <div class="muted">${o.cliente}: ${o.detalle} • <strong class="mono">Bs ${o.monto}</strong> (${o.pago}) • Unidad: <strong>${o.modalidad}</strong> • PIN: <span class="mono">${o.pin}</span></div>
+
+          <div class="row-actions">
+            <button class="btn btn-secondary btn-sm" onclick="changeUnit('${o.id}', '${o.modalidad === 'Moto' ? 'Dron' : 'Moto'}')">
+              Cambiar a ${o.modalidad === 'Moto' ? 'Dron' : 'Moto'}
+            </button>
+            ${o.estado !== 'En camino' && o.estado !== 'Pedido completado' ? `
+              <button class="btn btn-sm" onclick="markOnWay('${o.id}')">En camino</button>
+            ` : ''}
+          </div>
+
+          ${o.estado !== 'Pedido completado' ? `
+            <div class="row-actions" style="align-items:center;">
+              <input id="pin-${o.id}" type="text" maxlength="4" placeholder="PIN (${o.pin})" style="max-width:120px; padding:6px 8px;" />
+              <button class="btn btn-ok btn-sm" onclick="confirmDeliveryPin('${o.id}')">Confirmación de entrega de pedido</button>
+            </div>
+          ` : `
+            <div class="muted" style="color:#86efac; margin-top:6px;">Pedido completado — listo para revisión del Contador.</div>
+          `}
+        </div>
+      `).join('');
+    }
+
+    function renderContador() {
+      const completados = state.orders.filter(o => o.estado === 'Pedido completado');
+      const totalBs = completados.reduce((sum, o) => sum + Number(o.monto || 0), 0);
+
+      document.getElementById('contador-box').innerHTML = `
+        <div><strong>Pedidos completados:</strong> <span class="mono">${completados.length}</span> de <span class="mono">${state.orders.length}</span></div>
+        <div><strong>Total acumulado:</strong> <span class="mono">Bs ${totalBs}</span></div>
+        ${state.cierre
+          ? `<div class="muted" style="color:#86efac; margin-top:4px;">Último cierre contable: ${state.cierre}</div>`
+          : `<div class="muted" style="margin-top:4px;">Sin cierre registrado aún</div>`
+        }
+      `;
+
+      const wrap = document.getElementById('contador-orders');
+      if (!completados.length) {
+        wrap.innerHTML = `<p class="muted">Aún no hay pedidos en estado "Pedido completado".</p>`;
+      } else {
+        wrap.innerHTML = completados.map(o => `
+          <div class="order-item">
+            <div class="order-top">
+              <div><strong class="mono">${o.id}</strong> — ${o.cliente} (${o.modalidad})</div>
+              <strong class="mono">Bs ${o.monto}</strong>
+            </div>
+            <div class="muted">${o.origen} → ${o.destino} • Pago: <strong>${o.pago}</strong> • ${statusBadge(o.estado)}</div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function cerrarContabilidad() {
+      const completados = state.orders.filter(o => o.estado === 'Pedido completado');
+      const totalBs = completados.reduce((sum, o) => sum + Number(o.monto || 0), 0);
+      const fecha = new Date().toLocaleString('es-BO');
+      state.cierre = `${fecha} — ${completados.length} pedidos completados — Total: Bs ${totalBs}`;
+      saveState();
+      renderContador();
+      alert(`Cierre contable registrado: ${completados.length} pedidos completados por Bs ${totalBs}.`);
+    }
+
+    function renderAll() {
+      renderCliente();
+      renderDelivery();
+      renderContador();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
